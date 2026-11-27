@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self';"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Grok Bot ? Local UI demo</title><link rel="stylesheet" href="media/botBridge.css"/></head>
+<body><main>
+  <header><div class="bot-mark" aria-hidden="true">✦</div><div><p class="eyebrow" data-copy="eyebrow">YOUR PROJECT, CONNECTED</p><h1>Grok Bot</h1><p class="lead" data-copy="lead">Choose what to share. Keep control of every action.</p></div><span class="badge" id="status">…</span></header>
+  <div id="workspaceNotice" class="notice" hidden><span data-copy="workspaceNotice">Open a local project to get started.</span></div>
+  <div id="trustNotice" class="notice" hidden><span data-copy="trustNotice">Trust this project before sharing files.</span><button id="trust" data-copy="trust">Review trust</button></div>
+  <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+  <div class="steps">
+    <section aria-labelledby="filesTitle"><div class="step-heading"><span class="number">1</span><div><h2 id="filesTitle" data-copy="filesTitle">Choose your files</h2><p data-copy="filesHint">Only these files can be read. You can change your selection before connecting.</p></div></div>
+      <div class="section-body"><div id="fileList" class="file-list"></div><p id="emptyFiles" class="empty" data-copy="emptyFiles">Nothing shared yet. Start with a few files.</p><div class="row"><button id="pickFiles" class="secondary" data-copy="pickFiles">Choose files…</button><span id="fileCount" class="muted"></span></div><p class="fine" data-copy="fileLimit">Up to 40 text files, 100 KB each. Credentials and files outside your project stay private.</p></div>
+    </section>
+    <section aria-labelledby="permissionsTitle"><div class="step-heading"><span class="number">2</span><div><h2 id="permissionsTitle" data-copy="permissionsTitle">Set the boundaries</h2><p data-copy="permissionsHint">Reading is enabled. Everything else is your choice.</p></div></div>
+      <div class="section-body"><label class="option"><input id="allowEdits" type="checkbox"/><span><strong data-copy="allowEdits">Let Bot propose changes</strong><small data-copy="editsHint">Review a preview and approve each change in VS Code before it is applied.</small></span></label>
+        <div class="task-header"><h3 data-copy="tasksTitle">Tasks Bot may request</h3><button id="refreshTasks" class="text-button" data-copy="refreshTasks">Refresh</button></div><p class="fine" data-copy="tasksHint">Choose existing project tasks. Each run needs your approval and may access the whole project.</p><div id="taskList" class="task-list"></div><p id="emptyTasks" class="empty" data-copy="emptyTasks">No project tasks found. You can still connect and share files.</p>
+      </div>
+    </section>
+    <section aria-labelledby="connectionTitle"><div class="step-heading"><span class="number">3</span><div><h2 id="connectionTitle" data-copy="connectionTitle">Connect to Grok Bot</h2><p data-copy="connectionHint">Choose where you want to connect from.</p></div></div>
+      <div class="section-body"><label class="option"><input type="radio" name="connection" value="cloud" checked/><span><strong data-copy="cloud">Grok Bot in the cloud</strong><small data-copy="cloudHint">A temporary secure address is prepared automatically. No terminal or account setup.</small></span></label>
+        <label class="option"><input type="radio" name="connection" value="local"/><span><strong data-copy="local">Only on this computer</strong><small data-copy="localHint">For a local MCP app. A cloud Bot cannot reach this address.</small></span></label>
+        <details id="advanced"><summary data-copy="advanced">I already have an HTTPS connection</summary><label class="option"><input type="radio" name="connection" value="custom"/><span data-copy="custom">Use my own address</span></label><label class="field"><span data-copy="publicAddress">HTTPS address</span><input id="publicOrigin" type="url" placeholder="https://your-connection.example" maxlength="2048" autocomplete="off"/></label></details>
+        <p id="cloudConsent" class="fine consent" data-copy="cloudConsent">Remote access uses Cloudflare. The first connection downloads and verifies its official component. Anyone connecting still needs your private key. The temporary address ends when you disconnect.</p>
+        <div class="actions"><button id="start" class="primary" data-copy="start">Prepare connection</button><button id="stop" class="secondary" data-copy="stop" hidden>Disconnect</button></div><p id="progress" class="muted" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
+  <section id="connectionCard" class="connection-card" aria-labelledby="readyTitle" hidden><h2 id="readyTitle" data-copy="readyTitle">Your connection is ready</h2><p data-copy="connectInstructions">Open grok.com/connectors → New Connector → Custom. Enter the MCP address, then copy the OAuth fields below into Grok's form.</p>
+    <label class="field"><span data-copy="connectionAddress">Connection address</span><div class="copy-row"><input id="connectionUrl" readonly autocomplete="off"/><button id="copyUrl" data-copy="copyUrl">Copy address</button></div></label>
+    <label class="field"><span data-copy="clientId">Client ID</span><div class="copy-row"><input id="oauthClientId" readonly autocomplete="off"/><button id="copyClientId" data-copy="copyValue">Copy</button></div></label>
+    <div class="field"><span data-copy="clientSecretLabel">Client secret</span><div class="copy-row"><span class="masked" aria-hidden="true">••••••••••••••••••••••••</span><button id="copyClientSecret" data-copy="copySecret">Copy secret</button></div><small data-copy="secretHint">Use only in the client secret field. Leave it empty when selecting none (PKCE only).</small></div>
+    <label class="field"><span data-copy="authorizeEndpoint">Authorization endpoint</span><div class="copy-row"><input id="oauthAuthorize" readonly autocomplete="off"/><button id="copyAuthorize" data-copy="copyValue">Copy</button></div></label>
+    <label class="field"><span data-copy="tokenEndpoint">Token endpoint</span><div class="copy-row"><input id="oauthToken" readonly autocomplete="off"/><button id="copyToken" data-copy="copyValue">Copy</button></div></label>
+    <label class="field"><span data-copy="scope">Scopes</span><div class="copy-row"><input id="oauthScope" readonly value="workspace"/><button id="copyScope" data-copy="copyValue">Copy</button></div></label>
+    <p class="fine" data-copy="oauthMethod">Token authentication method: none (PKCE only, recommended), with the client secret empty. If using the secret, select client_secret_post or client_secret_basic instead. PKCE S256 is required in every case.</p>
+    <details><summary data-copy="manualBearer">Manual Bearer key for other MCP clients</summary><div class="field"><span data-copy="privateKey">Private key</span><div class="copy-row"><span class="masked" aria-hidden="true">••••••••••••••••••••••••</span><button id="copyKey" data-copy="copyKey">Copy key</button></div><small data-copy="keyHint">For clients that support a fixed Bearer token. This is not the OAuth client secret.</small></div></details>
+    <ol class="connection-steps"><li data-copy="instruction1">Copy the address and OAuth fields into the custom connector at grok.com/connectors.</li><li data-copy="instruction2">Save and connect, then approve access in the VS Code confirmation.</li><li data-copy="instruction3">Ask Bot to list the shared files. After restarting the connection, update the address and OAuth credentials in Grok.</li></ol>
+    <p class="fine" data-copy="availability">The custom connector and authentication options depend on your Grok Bot account.</p><div class="row"><button id="openGrok" class="primary" data-copy="openGrok">Open Grok connectors ↗</button><button id="testConnection" class="secondary" data-copy="testConnection">Test connection</button></div><p id="connectionHealth" class="health" aria-live="polite"></p><p class="fine" data-copy="keepOpen">Keep VS Code open while Bot works. Reopen this screen any time to disconnect.</p>
+  </section>
+  <footer data-copy="footer">Your chat login stays separate. No xAI or OpenRouter key is shared.</footer>
+</main>
+<script src="preview/bot.js"></script>
+<script src="media/botBridge.js"></script></body></html>
